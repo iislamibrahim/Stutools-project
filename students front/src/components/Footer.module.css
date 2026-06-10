@@ -1,0 +1,16 @@
+.footer { background: #1a1a2e; color: rgba(255,255,255,0.55); padding: 48px 5% 28px; text-align: center; }
+.logo { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 20px; }
+.links { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-bottom: 22px; }
+.links a { font-size: 14px; text-decoration: none; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+.links a:hover { color: #fff; }
+.copy { font-size: 13px; }
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 32px 5% 20px;
+  }
+  .links {
+    gap: 16px;
+    flex-direction: column;
+  }
+}

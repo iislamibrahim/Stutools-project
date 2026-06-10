@@ -1,0 +1,78 @@
+.section {
+  padding: 100px 5%;
+  background: #fff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.title {
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 800;
+  color: #1a1a2e;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .content {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.imageWrapper {
+  flex: 1;
+  width: 100%;
+}
+
+.image {
+  width: 100%;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  object-fit: cover;
+}
+
+.textContent {
+  flex: 1;
+  color: #5a6080;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.textContent p {
+  margin-bottom: 24px;
+}
+
+.textContent strong {
+  color: #1a1a2e;
+  font-weight: 700;
+}
+
+.signature {
+  margin-top: 40px;
+  font-weight: 700;
+  color: #6c63ff;
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 40px 5%;
+  }
+  .title {
+    font-size: 28px;
+  }
+}

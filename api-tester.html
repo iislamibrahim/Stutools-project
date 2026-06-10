@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Students Tools API Tester</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d0f17;--surface:#141720;--surface2:#1c2030;--border:#252a3d;
+  --accent:#6c63ff;--accent2:#4fc3f7;--green:#4caf98;--red:#f06292;--yellow:#ffd54f;
+  --text:#e8eaf0;--text2:#8890b0;--text3:#5a6080;
+  --get:#4fc3f7;--post:#4caf98;--put:#ffd54f;--delete:#f06292;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+/* Sidebar */
+#sidebar{width:280px;min-width:280px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+#sidebar-header{padding:20px 16px 12px;border-bottom:1px solid var(--border)}
+#sidebar-header h1{font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.5px}
+#sidebar-header p{font-size:11px;color:var(--text3);margin-top:3px}
+#base-url-wrap{padding:10px 12px;border-bottom:1px solid var(--border)}
+#base-url-wrap label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+#base-url{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 8px;font-size:12px;font-family:'JetBrains Mono',monospace;margin-top:4px}
+#base-url:focus{outline:none;border-color:var(--accent)}
+#token-wrap{padding:10px 12px;border-bottom:1px solid var(--border)}
+#token-wrap label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+#jwt-token{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 8px;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:4px;resize:vertical;min-height:60px}
+#jwt-token:focus{outline:none;border-color:var(--accent)}
+#nav{flex:1;overflow-y:auto;padding:8px 0}
+#nav::-webkit-scrollbar{width:4px}
+#nav::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.nav-group{margin-bottom:4px}
+.nav-group-title{padding:6px 16px;font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 16px;cursor:pointer;transition:background .15s;border-left:2px solid transparent}
+.nav-item:hover{background:var(--surface2)}
+.nav-item.active{background:rgba(108,99,255,.12);border-left-color:var(--accent)}
+.nav-item .method{font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;padding:2px 5px;border-radius:3px;min-width:38px;text-align:center}
+.nav-item .ep-name{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-GET{background:rgba(79,195,247,.15);color:var(--get)}
+.m-POST{background:rgba(76,175,152,.15);color:var(--green)}
+.m-PUT{background:rgba(255,213,79,.15);color:var(--yellow)}
+.m-DELETE{background:rgba(240,98,146,.15);color:var(--red)}
+/* Main */
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#request-panel{padding:20px 24px;border-bottom:1px solid var(--border);background:var(--surface)}
+.panel-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+#url-bar{display:flex;gap:8px;align-items:center}
+#method-badge{font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;padding:8px 14px;border-radius:8px;min-width:70px;text-align:center}
+#full-url{flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:13px;font-family:'JetBrains Mono',monospace}
+#full-url:focus{outline:none;border-color:var(--accent)}
+#send-btn{background:var(--accent);color:#fff;border:none;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
+#send-btn:hover{background:#7c74ff;transform:translateY(-1px)}
+#send-btn:active{transform:translateY(0)}
+#params-body{display:flex;gap:12px;margin-top:16px}
+.input-group{flex:1}
+.input-group label{display:block;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.input-group textarea,.input-group input{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:8px 10px;font-size:12px;font-family:'JetBrains Mono',monospace;resize:vertical}
+.input-group textarea:focus,.input-group input:focus{outline:none;border-color:var(--accent)}
+#body-area{min-height:100px}
+#query-area{min-height:60px}
+#response-panel{flex:1;padding:20px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+#response-panel::-webkit-scrollbar{width:6px}
+#response-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+#response-meta{display:flex;gap:12px;align-items:center}
+#status-badge{font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;font-family:'JetBrains Mono',monospace}
+.status-ok{background:rgba(76,175,152,.2);color:var(--green)}
+.status-err{background:rgba(240,98,146,.2);color:var(--red)}
+.status-warn{background:rgba(255,213,79,.2);color:var(--yellow)}
+#response-time{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace}
+#response-body{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-all;color:var(--text2);flex:1;min-height:200px}
+#welcome{text-align:center;padding:60px 20px;color:var(--text3)}
+#welcome h2{font-size:22px;font-weight:600;color:var(--text2);margin-bottom:8px}
+#welcome p{font-size:13px;line-height:1.6}
+.copy-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text2);padding:4px 10px;border-radius:5px;font-size:11px;cursor:pointer;transition:all .15s}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+#hint{font-size:11px;color:var(--text3);padding:4px 0;font-style:italic}
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div id="sidebar-header">
+    <h1>🎓 Students Tools API</h1>
+    <p>Interactive API Tester</p>
+  </div>
+  <div id="base-url-wrap">
+    <label>Base URL</label>
+    <input id="base-url" value="http://localhost:5000"/>
+  </div>
+  <div id="token-wrap">
+    <label>JWT Token (paste after login)</label>
+    <textarea id="jwt-token" placeholder="eyJhbGci..."></textarea>
+  </div>
+  <div id="nav"></div>
+</div>
+
+<div id="main">
+  <div id="request-panel">
+    <div class="panel-title">Request</div>
+    <div id="url-bar">
+      <span id="method-badge">GET</span>
+      <input id="full-url" type="text" placeholder="Select an endpoint from the sidebar"/>
+      <button id="send-btn" onclick="sendRequest()">▶ Send</button>
+    </div>
+    <div id="params-body">
+      <div class="input-group" style="flex:1">
+        <label>Query Params (one per line: key=value)</label>
+        <textarea id="query-area" placeholder="page=1&#10;pageSize=10"></textarea>
+      </div>
+      <div class="input-group" style="flex:2">
+        <label>Request Body (JSON)</label>
+        <textarea id="body-area" placeholder='{"key": "value"}'></textarea>
+      </div>
+    </div>
+    <div id="hint"></div>
+  </div>
+  <div id="response-panel">
+    <div id="welcome">
+      <h2>Select an endpoint to get started</h2>
+      <p>Pick any endpoint from the left sidebar.<br/>The request URL and body template will auto-fill.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const endpoints = [
+  // AUTH
+  {tag:"Auth",method:"POST",name:"Register",path:"/api/auth/register",auth:false,
+   body:`{\n  "universityId": 1,\n  "firstName": "Ahmed",\n  "lastName": "Ali",\n  "email": "ahmed@example.com",\n  "password": "password123",\n  "nationalId": "12345678901234",\n  "phoneNumber": "01012345678"\n}`},
+  {tag:"Auth",method:"POST",name:"Login",path:"/api/auth/login",auth:false,
+   body:`{\n  "email": "ahmed@example.com",\n  "password": "password123"\n}`},
+
+  // USERS
+  {tag:"Users",method:"GET",name:"Get My Profile",path:"/api/users/me",auth:true},
+  {tag:"Users",method:"GET",name:"Get User by ID",path:"/api/users/1",auth:false},
+  {tag:"Users",method:"PUT",name:"Update My Profile",path:"/api/users/me",auth:true,
+   body:`{\n  "firstName": "Islam",\n  "lastName": "Updated",\n  "phoneNumber": "01099999999"\n}`},
+  {tag:"Users",method:"PUT",name:"Change Password",path:"/api/users/me/password",auth:true,
+   body:`{\n  "currentPassword": "password123",\n  "newPassword": "newpassword456"\n}`},
+  {tag:"Users",method:"DELETE",name:"Deactivate User (Admin)",path:"/api/users/1",auth:true},
+
+  // TOOLS
+  {tag:"Tools",method:"GET",name:"List All Tools",path:"/api/tools",auth:false,query:"page=1\npageSize=10"},
+  {tag:"Tools",method:"GET",name:"Get Tool by ID",path:"/api/tools/1",auth:false},
+  {tag:"Tools",method:"GET",name:"My Tools",path:"/api/tools/my",auth:true},
+  {tag:"Tools",method:"GET",name:"Tools by User",path:"/api/tools/user/1",auth:false},
+  {tag:"Tools",method:"POST",name:"Create Tool",path:"/api/tools",auth:true,
+   body:`{\n  "categoryId": 1,\n  "title": "Digital Multimeter",\n  "description": "Fluke 115 multimeter, great condition",\n  "itemCondition": "good",\n  "pointValue": 50,\n  "cashPrice": 200,\n  "availabilityStatus": "available",\n  "imageUrl": null,\n  "locationText": "Cairo University"\n}`},
+  {tag:"Tools",method:"PUT",name:"Update Tool",path:"/api/tools/1",auth:true,
+   body:`{\n  "title": "Updated Multimeter",\n  "description": "Updated description",\n  "itemCondition": "good",\n  "pointValue": 60,\n  "cashPrice": 250,\n  "availabilityStatus": "available",\n  "imageUrl": null,\n  "locationText": "Ain Shams"\n}`},
+  {tag:"Tools",method:"DELETE",name:"Delete Tool",path:"/api/tools/1",auth:true},
+
+  // SWAP REQUESTS
+  {tag:"Swap Requests",method:"GET",name:"Incoming Requests",path:"/api/swap-requests/incoming",auth:true},
+  {tag:"Swap Requests",method:"GET",name:"Outgoing Requests",path:"/api/swap-requests/outgoing",auth:true},
+  {tag:"Swap Requests",method:"GET",name:"Get Swap Request by ID",path:"/api/swap-requests/1",auth:true},
+  {tag:"Swap Requests",method:"POST",name:"Send Swap Request",path:"/api/swap-requests",auth:true,
+   body:`{\n  "toolId": 1,\n  "offeredPoints": 30,\n  "offeredCash": 0,\n  "requestMessage": "I would like to swap this tool please"\n}`},
+  {tag:"Swap Requests",method:"PUT",name:"Respond to Request",path:"/api/swap-requests/1/respond",auth:true,
+   body:`{\n  "action": "accepted"\n}`},
+  {tag:"Swap Requests",method:"PUT",name:"Cancel Request",path:"/api/swap-requests/1/cancel",auth:true},
+  {tag:"Swap Requests",method:"PUT",name:"Complete Swap",path:"/api/swap-requests/1/complete",auth:true},
+
+  // RESERVATIONS
+  {tag:"Reservations",method:"GET",name:"Get Reservation by Request",path:"/api/reservations/request/1",auth:true},
+  {tag:"Reservations",method:"POST",name:"Create Reservation",path:"/api/reservations",auth:true,
+   body:`{\n  "requestId": 1,\n  "reservedFrom": "2026-05-01T10:00:00Z",\n  "reservedTo": "2026-05-03T10:00:00Z"\n}`},
+  {tag:"Reservations",method:"PUT",name:"Update Reservation Status",path:"/api/reservations/1/status",auth:true,query:"newStatus=confirmed"},
+
+  // MESSAGES
+  {tag:"Messages",method:"GET",name:"Get Messages for Request",path:"/api/messages/request/1",auth:true},
+  {tag:"Messages",method:"POST",name:"Send Message",path:"/api/messages",auth:true,
+   body:`{\n  "requestId": 1,\n  "receiverUserId": 2,\n  "messageBody": "Hello, is the tool still available?"\n}`},
+  {tag:"Messages",method:"PUT",name:"Mark Messages as Read",path:"/api/messages/request/1/read",auth:true},
+
+  // REVIEWS
+  {tag:"Reviews",method:"GET",name:"Get Reviews for User",path:"/api/reviews/user/1",auth:false},
+  {tag:"Reviews",method:"POST",name:"Submit Review",path:"/api/reviews",auth:true,
+   body:`{\n  "requestId": 1,\n  "reviewedUserId": 2,\n  "ratingValue": 5,\n  "reviewComment": "Great experience, very reliable!"\n}`},
+
+  // NOTIFICATIONS
+  {tag:"Notifications",method:"GET",name:"Get Notifications",path:"/api/notifications",auth:true,query:"unreadOnly=false"},
+  {tag:"Notifications",method:"PUT",name:"Mark All as Read",path:"/api/notifications/read-all",auth:true},
+
+  // POINTS
+  {tag:"Points",method:"GET",name:"Get Balance",path:"/api/points/balance",auth:true},
+  {tag:"Points",method:"GET",name:"Transaction History",path:"/api/points/history",auth:true},
+
+  // FEATURED
+  {tag:"Featured",method:"GET",name:"Active Featured Listings",path:"/api/featured",auth:false},
+  {tag:"Featured",method:"GET",name:"My Featured Listings",path:"/api/featured/my",auth:true},
+  {tag:"Featured",method:"POST",name:"Create Featured Listing",path:"/api/featured",auth:true,
+   body:`{\n  "toolId": 1,\n  "startDate": "2026-05-01",\n  "endDate": "2026-05-07",\n  "boostFee": 50\n}`},
+  {tag:"Featured",method:"DELETE",name:"Delete Featured Listing",path:"/api/featured/1",auth:true},
+
+  // SUBSCRIPTIONS
+  {tag:"Subscriptions",method:"GET",name:"Active Subscription",path:"/api/subscriptions/active",auth:true},
+  {tag:"Subscriptions",method:"GET",name:"Subscription History",path:"/api/subscriptions/history",auth:true},
+  {tag:"Subscriptions",method:"POST",name:"Subscribe to Plan",path:"/api/subscriptions",auth:true,
+   body:`{\n  "planName": "monthly",\n  "startDate": "2026-05-01",\n  "endDate": "2026-06-01",\n  "paymentAmount": 99\n}`},
+  {tag:"Subscriptions",method:"PUT",name:"Cancel Subscription",path:"/api/subscriptions/1/cancel",auth:true},
+
+  // SEARCH
+  {tag:"Search",method:"GET",name:"Search Tools",path:"/api/search/tools",auth:false,
+   query:"keyword=multimeter\npage=1\npageSize=10"},
+
+  // HEALTH
+  {tag:"Health",method:"GET",name:"Health Check",path:"/health",auth:false},
+];
+
+const methodColors = {GET:'--get',POST:'--green',PUT:'--yellow',DELETE:'--red'};
+let currentEp = null;
+
+function buildNav(){
+  const nav = document.getElementById('nav');
+  const groups = {};
+  endpoints.forEach((ep,i)=>{
+    if(!groups[ep.tag]) groups[ep.tag]=[];
+    groups[ep.tag].push({ep,i});
+  });
+  Object.keys(groups).forEach(tag=>{
+    const gDiv = document.createElement('div');
+    gDiv.className='nav-group';
+    const title = document.createElement('div');
+    title.className='nav-group-title';
+    title.textContent=tag;
+    gDiv.appendChild(title);
+    groups[tag].forEach(({ep,i})=>{
+      const item = document.createElement('div');
+      item.className='nav-item';
+      item.id='nav-'+i;
+      item.innerHTML=`<span class="method m-${ep.method}">${ep.method}</span><span class="ep-name">${ep.name}</span>`;
+      item.onclick=()=>selectEndpoint(i);
+      gDiv.appendChild(item);
+    });
+    nav.appendChild(gDiv);
+  });
+}
+
+function selectEndpoint(i){
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('nav-'+i).classList.add('active');
+  currentEp = endpoints[i];
+  const ep = currentEp;
+  const mb = document.getElementById('method-badge');
+  mb.textContent = ep.method;
+  mb.style.background = `rgba(var(--${methodColors[ep.method]}-rgb),.15)`;
+  mb.className = 'm-'+ep.method;
+  mb.style.cssText = '';
+  mb.className = '';
+  const colorMap = {GET:'#4fc3f7',POST:'#4caf98',PUT:'#ffd54f',DELETE:'#f06292'};
+  const bgMap = {GET:'rgba(79,195,247,.15)',POST:'rgba(76,175,152,.15)',PUT:'rgba(255,213,79,.15)',DELETE:'rgba(240,98,146,.15)'};
+  mb.style.color = colorMap[ep.method];
+  mb.style.background = bgMap[ep.method];
+  mb.style.fontWeight='700';mb.style.fontFamily="'JetBrains Mono',monospace";
+  mb.style.padding='8px 14px';mb.style.borderRadius='8px';mb.style.minWidth='70px';mb.style.textAlign='center';mb.style.fontSize='11px';
+  document.getElementById('full-url').value = document.getElementById('base-url').value + ep.path;
+  document.getElementById('body-area').value = ep.body || '';
+  document.getElementById('query-area').value = ep.query || '';
+  document.getElementById('hint').textContent = ep.auth ? '🔐 Requires JWT token' : '🌐 Public endpoint';
+  document.getElementById('response-panel').innerHTML = '<div id="welcome" style="text-align:center;padding:40px 20px;color:var(--text3)"><p>Click ▶ Send to execute this request</p></div>';
+}
+
+async function sendRequest(){
+  if(!currentEp){alert('Select an endpoint first');return;}
+  const base = document.getElementById('base-url').value.replace(/\/$/,'');
+  let path = currentEp.path;
+  const urlOverride = document.getElementById('full-url').value;
+  const rawQuery = document.getElementById('query-area').value.trim();
+  let url = urlOverride;
+  if(rawQuery){
+    const params = rawQuery.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.split('=').map(p=>p.trim())).filter(p=>p.length===2).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+    url += (url.includes('?')?'&':'?')+params;
+  }
+  const token = document.getElementById('jwt-token').value.trim();
+  const headers = {'Content-Type':'application/json'};
+  if(token) headers['Authorization']='Bearer '+token;
+  const method = currentEp.method;
+  const bodyText = document.getElementById('body-area').value.trim();
+  const opts = {method, headers};
+  if(['POST','PUT','PATCH'].includes(method) && bodyText){
+    try{JSON.parse(bodyText);}catch(e){alert('Invalid JSON in body: '+e.message);return;}
+    opts.body = bodyText;
+  }
+  const panel = document.getElementById('response-panel');
+  panel.innerHTML = '<div style="color:var(--text3);padding:20px;text-align:center;font-size:13px">⏳ Sending request...</div>';
+  const t0 = Date.now();
+  try{
+    const resp = await fetch(url, opts);
+    const elapsed = Date.now()-t0;
+    let bodyStr='';
+    const ct = resp.headers.get('content-type')||'';
+    if(ct.includes('json')){
+      const json = await resp.json();
+      bodyStr = JSON.stringify(json,null,2);
+    } else {
+      bodyStr = await resp.text();
+    }
+    const sc = resp.status;
+    const cls = sc<300?'status-ok':sc<500?'status-warn':'status-err';
+    panel.innerHTML=`
+      <div id="response-meta" style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+        <span id="status-badge" class="${cls}" style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;font-family:'JetBrains Mono',monospace">${sc} ${resp.statusText}</span>
+        <span style="font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace">${elapsed}ms</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('resp-body').textContent)" style="background:var(--surface2);border:1px solid var(--border);color:var(--text2);padding:4px 10px;border-radius:5px;font-size:11px;cursor:pointer;margin-left:auto">Copy</button>
+      </div>
+      <pre id="resp-body" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-all;color:var(--text2);flex:1;overflow:auto">${escHtml(bodyStr)}</pre>`;
+    if(sc===200||sc===201){
+      try{
+        const parsed=JSON.parse(bodyStr);
+        const token=parsed.token||parsed.Token;
+        if(token){
+          document.getElementById('jwt-token').value=token;
+          panel.innerHTML+='<div style="color:var(--green);font-size:12px;padding:8px 0">✅ JWT token auto-saved!</div>';
+        }
+      }catch(e){}
+    }
+  }catch(err){
+    panel.innerHTML=`<div style="color:var(--red);font-size:13px;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:8px">❌ Request failed: ${escHtml(err.message)}<br><br><small style="color:var(--text3)">Make sure the API server is running and CORS is enabled. Check the base URL above.</small></div>`;
+  }
+}
+
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+buildNav();
+document.getElementById('full-url').addEventListener('keydown',e=>{if(e.key==='Enter')sendRequest();});
+</script>
+</body>
+</html>

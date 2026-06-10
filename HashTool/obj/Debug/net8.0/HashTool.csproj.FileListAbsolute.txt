@@ -1,0 +1,17 @@
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\bin\Debug\net8.0\HashTool.exe
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\bin\Debug\net8.0\HashTool.deps.json
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\bin\Debug\net8.0\HashTool.runtimeconfig.json
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\bin\Debug\net8.0\HashTool.dll
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\bin\Debug\net8.0\HashTool.pdb
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\bin\Debug\net8.0\BCrypt-Net-Next.dll
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\HashTool.csproj.AssemblyReference.cache
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\HashTool.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\HashTool.AssemblyInfoInputs.cache
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\HashTool.AssemblyInfo.cs
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\HashTool.csproj.CoreCompileInputs.cache
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\HashTool.csproj.Up2Date
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\HashTool.dll
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\refint\HashTool.dll
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\HashTool.pdb
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\HashTool.genruntimeconfig.cache
+C:\Users\Islam\Desktop\StudentsTools_API\HashTool\obj\Debug\net8.0\ref\HashTool.dll
