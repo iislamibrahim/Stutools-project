@@ -1,0 +1,26 @@
+# Frontend (React/Vite)
+students front/node_modules/
+students front/dist/
+students front/.env
+students front/.env.local
+students front/npm-debug.log*
+students front/yarn-debug.log*
+students front/yarn-error.log*
+
+# Backend (.NET 8)
+StudentsTools/bin/
+StudentsTools/obj/
+StudentsTools/appsettings.Development.json
+StudentsTools/appsettings.*.json
+StudentsTools/*.user
+StudentsTools/*.suo
+StudentsTools/*.userosscache
+StudentsTools/*.sln.docstates
+StudentsTools/TestResults/
+
+# General
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.vs/
